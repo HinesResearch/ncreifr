@@ -2,6 +2,7 @@
 ncreifr is an r package that allows user to query the National Council of Real Estate Investment Fiduciaries (NCREIF) query tool apis. 
 This package is independently developed and not associated or endorsed by the NCREIF organization.
 The package requires a username and password with access to the NCREIF API. 
+As of December 2026, this package talks to NCREIF's new Query Tool API (`qt-api.ncreif.org`), which replaced the retired SOAP `QueryBuilder.asmx` service.
 
 The tool is designed to make quering the NCREIF API simple. The NCREIF API requires 4 inputs to recieve data:
 1. The Select Statement
@@ -31,6 +32,6 @@ WhereString="[NPI]=1"
 GroupByString="[Period],[YYYYQ] ,[Year],[Quarter]"
 Username="YourUsername"
 Password="YourPassword"
-QueryResults=NCREIF(SelectString,WhereString,GroupByString,Username,Password,FALSE)
+QueryResults=NCREIF(SelectString,WhereString,GroupByString,Username,Password,DataType=3,verbose=FALSE)
 View(QueryResults)
 ```

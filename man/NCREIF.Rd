@@ -4,7 +4,15 @@
 \alias{NCREIF}
 \title{Main NCREIF Query Function}
 \usage{
-NCREIF(SelectString, WhereString, GroupByString, Username, Password, verbose)
+NCREIF(
+  SelectString,
+  WhereString,
+  GroupByString,
+  Username,
+  Password,
+  DataType = 3,
+  verbose
+)
 }
 \arguments{
 \item{SelectString}{SQl Select String for API, does not include select keyword. Fields are Bracketed. All Fields must be in aggregate function.}
@@ -17,14 +25,18 @@ NCREIF(SelectString, WhereString, GroupByString, Username, Password, verbose)
 
 \item{Password}{NCREIF Password}
 
+\item{DataType}{integer defining which NCREIF dataset queried}
+
 \item{Verbose}{True/False for development.}
 }
 \description{
-This Function will query the NCREIF SOAP
+This Function will query the NCREIF Query Tool API
 }
 \examples{
+\dontrun{
 SelectString="SUM([NOI]) AS NOI,SUM([CapEx])AS CapEx, SUM([MV]) AS MV,SUM([MVLag1])AS MVLag1, SUM([PSales])AS PSales, Round(SUM([Denom]),4) AS Denom, Round(Sum([NOI]) / Sum([Denom]),4) AS IncomeReturn,Round((Sum([MV])-Sum([MVLag1])-Sum([CapEx])+Sum([PSALES]))/(Sum([DENOM])),4) AS CapitalReturn, Round((Sum([NOI]) / Sum([Denom]))+(Sum([MV])-Sum([MVLag1])-Sum([CapEx])+Sum([PSALES]))/(Sum([DENOM])),4) AS TotalReturn,Count([MV]) AS PropCount"
 WhereString="[NPI]=1"
 GroupByString="[Period],[YYYYQ] ,[Year],[Quarter]"
-NCREIF(SelectString,WhereString,GroupByString,readline("Enter Username"),readline("Enter Password"),FALSE)
+NCREIF(SelectString,WhereString,GroupByString,Username="you@example.com",Password="yourpassword",DataType=3,verbose=FALSE)
+}
 }
